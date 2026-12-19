@@ -1,0 +1,28 @@
+{
+  "_doc": "claude-gate policy. Copy to ~/.config/claude-gate/policy.json and edit. Keys you leave out keep these defaults; keys starting with _ are comments. See README.md, section Policy.",
+
+  "_mcp_ask_words": "An MCP tool (mcp__server__tool) asks when its tool name contains one of these words.",
+  "mcp_ask_words": [
+    "post", "send", "reply", "publish", "merge", "push", "comment",
+    "create_pull_request", "update_pull_request", "create_issue", "update_issue",
+    "reaction", "create_or_update_file", "create_repository", "fork", "delete"
+  ],
+
+  "_mcp_servers": "Per-server lists. For a server named here: tools in allow run, tools in block are refused, every other tool asks (new tools included). Example: {\"my-tracker\": {\"allow\": [\"get_task\", \"list_tasks\"], \"block\": [\"delete_task\"]}}",
+  "mcp_servers": {},
+
+  "_message_hosts": "A curl/wget/httpie call naming one of these hosts asks: they post messages on your behalf.",
+  "message_hosts": [
+    "hooks.slack.com", "slack.com/api", "api.telegram.org", "graph.facebook.com",
+    "discord.com/api", "gmail.googleapis.com", "api.twilio.com", "api.whatsapp"
+  ],
+
+  "_bash_block": "Shell commands refused outright. A rule matches when the command contains every string in all (case-insensitive).",
+  "bash_block": [],
+
+  "_bash_ask": "Shell commands that ask, on top of the built-in rules. Same rule shape as bash_block.",
+  "bash_ask": [],
+
+  "_credential_dirs": "A shell command naming one of these is refused (case-sensitive substring).",
+  "credential_dirs": [".ssh/", ".aws/credentials", ".gnupg/"]
+}
